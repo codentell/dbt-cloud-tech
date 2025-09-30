@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw
+    database: workspace        # Databricks catalog
+    schema: dbt_practice       # schema where the raw table lives
+    tables:
+      - name: orders
+        identifier: raw_orders # physical table name

@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_orders
+    columns:
+      - name: order_id
+        tests: [not_null, unique]
+      - name: item_id
+        tests: [not_null]
+      - name: customer_id
+        tests: [not_null]
+      - name: amount
+        tests: [not_null]
+
+  - name: stg_drinks
+    columns:
+      - name: item_id
+        tests: [not_null, unique]
+      - name: item_name
+        tests: [not_null]
+
+  - name: stg_customers
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
+      - name: customer_name
+        tests: [not_null]
+      - name: state
+        tests: [not_null]
+
+  - name: stg_transactions
+    columns:
+      - name: order_id
+        tests: [not_null, unique]
+      - name: item_id
+        tests:
+          - relationships:
+              to: ref('stg_drinks')
+              field: item_id
+      - name: customer_id
+        tests:
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
